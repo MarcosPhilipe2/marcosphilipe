@@ -23,7 +23,7 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
       - name: Unit tests
@@ -34,6 +34,35 @@ jobs:
         run: python3 scripts/language_stats.py
       - name: Validate generated SVG
         run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('assets/languages.svg')"
+      - name: Report generated percentages
+        run: |
+          python3 - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          root = ET.parse("assets/languages.svg").getroot()
+          labels = [node.text for node in root.findall(".//{http://www.w3.org/2000/svg}text") if node.text]
+          percentages = [(labels[i-1], label) for i, label in enumerate(labels) if label.endswith("%") and i > 0]
+          if not percentages:
+              raise ValueError("No language percentages in generated SVG")
+          total = sum(float(value.rstrip("%")) for _, value in percentages)
+          if abs(total - 100) > 0.4:
+              raise ValueError("Invalid total percentage")
+          report = "\n".join(f"{name}: {value}" for name, value in percentages)
+          print(report)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("### Language statistics (public owned repositories)\n\n" + report.replace("\n", "\n\n") + "\n")
+          Path("assets/language-percentages.txt").write_text(report + "\n", encoding="utf-8")
+          PY
+      - name: Upload generated statistics
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: language-statistics
+          path: |
+            assets/languages.svg
+            assets/language-percentages.txt
+          if-no-files-found: error
+          retention-days: 14
 
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -45,7 +74,7 @@ jobs:
       group: language-stats-publish
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: main
       - name: Generate real statistics
