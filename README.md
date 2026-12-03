@@ -46,12 +46,12 @@ Vamos nos conectar?
 </p>
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=MarcosPhilipe2&amp;layout=compact&amp;theme=tokyonight" alt="Linguagens mais utilizadas nos repositórios públicos" />
+  <img src="assets/languages.svg" alt="Linguagens mais utilizadas nos repositórios públicos" />
 </p>
 
 [Ver atividade e contribuições no GitHub](https://github.com/MarcosPhilipe2)
 
-<sub>Os cartões usam serviços externos e podem ficar temporariamente indisponíveis. A distribuição de linguagens reflete o código dos repositórios, não o nível de domínio técnico.</sub>
+
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:0369a1,100:059669&amp;height=90&amp;section=footer" alt="" />
