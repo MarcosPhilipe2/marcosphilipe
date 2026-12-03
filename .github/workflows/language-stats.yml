@@ -1,0 +1,62 @@
+name: Language statistics
+on:
+  pull_request:
+    paths:
+      - 'scripts/language_stats.py'
+      - 'tests/test_language_stats.py'
+      - 'assets/languages.svg'
+      - '.github/workflows/language-stats.yml'
+      - 'README.md'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/language_stats.py'
+      - '.github/workflows/language-stats.yml'
+  schedule:
+    - cron: '23 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Generate real statistics
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/language_stats.py
+      - name: Validate generated SVG
+        run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('assets/languages.svg')"
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: language-stats-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - name: Generate real statistics
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/language_stats.py
+      - name: Commit only if changed
+        run: |
+          git add assets/languages.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update language statistics"
+          git push origin HEAD:main
