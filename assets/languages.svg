@@ -5,17 +5,17 @@
 <text x="24" y="29" font-size="17" font-weight="bold" fill="#7aa2f7">Most Used Languages</text>
 <defs><clipPath id="bar"><rect x="24" y="42" width="447" height="10" rx="5"/></clipPath></defs>
 <g clip-path="url(#bar)">
-<rect x="24.00000" y="42" width="313.94275" height="10" fill="#3572A5"/>
-<rect x="337.94275" y="42" width="85.36782" height="10" fill="#f1e05a"/>
-<rect x="423.31057" y="42" width="19.81688" height="10" fill="#e34c26"/>
-<rect x="443.12745" y="42" width="17.42698" height="10" fill="#563d7c"/>
-<rect x="460.55443" y="42" width="8.78470" height="10" fill="#8792a2"/>
-<rect x="469.33914" y="42" width="0.92579" height="10" fill="#384d54"/>
-<rect x="470.26492" y="42" width="0.73508" height="10" fill="#8792a2"/>
+<rect x="24.00000" y="42" width="314.03348" height="10" fill="#3572A5"/>
+<rect x="338.03348" y="42" width="85.39250" height="10" fill="#f1e05a"/>
+<rect x="423.42597" y="42" width="19.69342" height="10" fill="#e34c26"/>
+<rect x="443.11940" y="42" width="17.43202" height="10" fill="#563d7c"/>
+<rect x="460.55141" y="42" width="8.78724" height="10" fill="#8792a2"/>
+<rect x="469.33866" y="42" width="0.92605" height="10" fill="#384d54"/>
+<rect x="470.26471" y="42" width="0.73529" height="10" fill="#8792a2"/>
 </g>
 <circle cx="30" cy="73" r="5" fill="#3572A5"/>
 <text x="44" y="77">Python</text>
-<text x="471" y="77" text-anchor="end">70.2%</text>
+<text x="471" y="77" text-anchor="end">70.3%</text>
 <circle cx="30" cy="98" r="5" fill="#f1e05a"/>
 <text x="44" y="102">JavaScript</text>
 <text x="471" y="102" text-anchor="end">19.1%</text>
